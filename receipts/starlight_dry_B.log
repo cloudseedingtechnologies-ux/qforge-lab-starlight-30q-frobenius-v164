@@ -1,0 +1,15 @@
+{
+  "dry_run_1081_a7": {
+    "y1": 12337,
+    "y2": 14344,
+    "max_unitarity_err": 1.1102230246251565e-14,
+    "decode": {
+      "strict_sqrt": true,
+      "any_factor": true,
+      "factor": 47,
+      "exps_used": 3
+    }
+  }
+}
+C36_STARLIGHT_GN30_DRIVER_CPU_DRY_RUN_PASS
+B=0

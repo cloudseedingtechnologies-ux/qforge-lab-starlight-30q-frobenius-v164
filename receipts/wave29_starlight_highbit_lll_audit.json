@@ -1,0 +1,40 @@
+{
+  "QPU": false,
+  "clay_proof": 0,
+  "exact_int_lll_verified": true,
+  "heroes": [
+    {
+      "case": "S1_SafePrime_520669_20q",
+      "p": 587,
+      "q": 887,
+      "N": 520669,
+      "N_bits": 19,
+      "a": 2,
+      "r": 259598,
+      "b": 28,
+      "n_qubits": 20,
+      "trials": 200,
+      "exact_int_lll_sqrt_pct": 91.0,
+      "legacy_float64_lll_sqrt_pct": 91.0,
+      "null_sqrt_pct": 0.0,
+      "exact_mean_decode_ms": 3.258
+    },
+    {
+      "case": "S2_SafePrime_534949741_30q",
+      "p": 23099,
+      "q": 23159,
+      "N": 534949741,
+      "N_bits": 29,
+      "a": 2,
+      "r": 267451742,
+      "b": 43,
+      "n_qubits": 30,
+      "trials": 200,
+      "exact_int_lll_sqrt_pct": 83.5,
+      "legacy_float64_lll_sqrt_pct": 83.5,
+      "null_sqrt_pct": 0.0,
+      "exact_mean_decode_ms": 5.699
+    }
+  ],
+  "wall_s": 3.703
+}
