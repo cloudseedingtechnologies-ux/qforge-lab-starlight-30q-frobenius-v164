@@ -17,6 +17,21 @@ Classical simulation only; no quantum hardware used.
 
 Null baseline uses uniform random phases (`randrange(Q)`), not classical structure search. Success uses `sample_ideal_shor_phase` (ideal simulated measurement outcomes).
 
+### Honesty note: larger runs and the bound comparison (added 2026-12-09)
+
+The 91.0% / 83.5% rows above are the **first 200 draws** of the original audit. Seeded replays with more trials give lower, tighter numbers:
+
+| Case | Register `b` | Trials | Success | Wilson 95% CI |
+|---|---|---|---|---|
+| 20-qubit `N=520669` (V164 sampler) | 28 | 2000 | 85.20% | [83.58, 86.69] |
+| 30-qubit `N=534949741` (V164 sampler) | 43 | 2000 | 84.95% | [83.32, 86.45] |
+| 20-qubit, exact Fejér sampler (V165) | 28 | 2000 | 82.55% | [80.82, 84.15] |
+| 30-qubit, exact Fejér sampler (V165) | 43 | 2000 | 82.20% | [80.46, 83.81] |
+
+- The V164 sampler renormalizes a ±12-bin window around each peak, which drops the tail mass (about 0.9% per shot) and in these runs lifts success by about 2.7 points. V165 samples the exact Fejér distribution (±256 bins, the remaining tail counted as a failure).
+- Against the analytic success bounds for two-shot order recovery (Magdon-Ismail & Dong, [arXiv:2506.20527](https://arxiv.org/abs/2506.20527)) the V164 decoder sits about 13 points below the ~98% bound (M = 12–13) at this register length. The measured rate behaves like a post-processor that tolerates only 1–2 bins of phase error, which at this short register is not enough slack; the bound is not exceeded anywhere.
+- Follow-up: [qforge-lab-starlight-v165-long-register](https://github.com/cloudseedingtechnologies-ux/qforge-lab-starlight-v165-long-register) lengthens the register. It reaches about 99% at `b ≈ 1.8·bitlen(r)` and 100% at `b ≥ 2·bitlen(r)+1` (2000 seeded trials per case, uniform nulls 0/2000).
+
 ## How to verify
 
 ```bash
@@ -56,7 +71,7 @@ Other public `qforge-lab-*` packages in this org:
 - [qforge-lab-bb-codes](https://github.com/cloudseedingtechnologies-ux/qforge-lab-bb-codes) — Independent distance lower/upper checks for BB-144 and BB-192
 - [qforge-lab-bb-w7-asymmetric-c34prep](https://github.com/cloudseedingtechnologies-ux/qforge-lab-bb-w7-asymmetric-c34prep) — Asymmetric weight-7 bivariate-bicycle constructions and prep artifacts
 - [qforge-lab-bh4-catalog](https://github.com/cloudseedingtechnologies-ux/qforge-lab-bh4-catalog) — Catalog of BH4-related finite constructions and checkers
-- [qforge-lab-carbon-lean-c34prep](https://github.com/cloudseedingtechnologies-ux/qforge-lab-carbon-lean-c34prep) — Carbon/Cobalt Lean 4.36 dual-kernel proof suite (#1–#38)
+- [qforge-lab-carbon-lean-c34prep](https://github.com/cloudseedingtechnologies-ux/qforge-lab-carbon-lean-c34prep) — Carbon/Cobalt Lean 4.36 dual-kernel proof suite (#1–#50)
 - [qforge-lab-fonollosa-n10-641-755](https://github.com/cloudseedingtechnologies-ux/qforge-lab-fonollosa-n10-641-755) — Fonollosa N_min(10) band receipts for moduli 641–755
 - [qforge-lab-fonollosa-n10-closure-1016](https://github.com/cloudseedingtechnologies-ux/qforge-lab-fonollosa-n10-closure-1016) — Conditional exact settlement N_min(10)=1016 with 569–1015 chain
 - [qforge-lab-lean-fonollosa-bb](https://github.com/cloudseedingtechnologies-ux/qforge-lab-lean-fonollosa-bb) — Lean + ledger tooling around Fonollosa / BB finite results
